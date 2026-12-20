@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Koyu tema (Material Design 3) renk paleti -->
+    <color name="md_theme_primary">#B39DDB</color>
+    <color name="md_theme_onPrimary">#25005A</color>
+    <color name="md_theme_primaryContainer">#4527A0</color>
+    <color name="md_theme_onPrimaryContainer">#EDE7F6</color>
+
+    <color name="md_theme_secondary">#4DB6AC</color>
+    <color name="md_theme_onSecondary">#003731</color>
+    <color name="md_theme_secondaryContainer">#005047</color>
+    <color name="md_theme_onSecondaryContainer">#B2DFDB</color>
+
+    <color name="md_theme_background">#121117</color>
+    <color name="md_theme_onBackground">#E6E1E5</color>
+    <color name="md_theme_surface">#1C1B22</color>
+    <color name="md_theme_onSurface">#E6E1E5</color>
+    <color name="md_theme_surfaceVariant">#2B2935</color>
+    <color name="md_theme_onSurfaceVariant">#CAC4D0</color>
+    <color name="md_theme_outline">#49454F</color>
+
+    <!-- Koyu temaya uyumlu rozet ve fiyat renkleri -->
+    <color name="discount_badge_bg">#2E7D32</color>
+    <color name="discount_badge_text">#FFFFFF</color>
+    <color name="free_badge_bg">#00897B</color>
+    <color name="metacritic_high">#43A047</color>
+    <color name="metacritic_mid">#FB8C00</color>
+    <color name="metacritic_low">#E53935</color>
+    <color name="price_old_text">#9E9E9E</color>
+    <color name="price_new_text">#66BB6A</color>
+    <color name="price_dropped_bg">#1B3320</color>
+    <color name="delete_swipe_bg">#B71C1C</color>
+    <color name="card_image_bg">#2A2833</color>
+</resources>

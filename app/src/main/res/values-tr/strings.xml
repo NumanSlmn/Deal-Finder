@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DealFinder</string>
+
+    <!-- Alt Gezinme Çubuğu -->
+    <string name="nav_deals">Fırsatlar</string>
+    <string name="nav_search">Arama</string>
+    <string name="nav_watchlist">Takip</string>
+    <string name="nav_history">Geçmiş</string>
+    <string name="title_game_detail">Oyun Detayı</string>
+
+    <!-- Ana Sayfa (Fırsatlar) Ekranı -->
+    <string name="home_section_title">En Çok İndirime Girenler</string>
+    <string name="filter_all_stores">Tüm Mağazalar</string>
+    <string name="filter_steam">Steam</string>
+    <string name="filter_epic">Epic Games</string>
+    <string name="filter_gog">GOG</string>
+    <string name="filter_free_only">Sadece Ücretsiz</string>
+    <string name="label_free">ÜCRETSİZ</string>
+    <string name="label_metacritic_format">MC %s</string>
+    <string name="label_discount_format">-%%%d</string>
+    <string name="empty_deals">Seçili filtrelere uygun fırsat bulunamadı.</string>
+    <string name="retry">Tekrar Dene</string>
+
+    <!-- Arama Ekranı -->
+    <string name="search_hint">Oyun ara (örn. Witcher, Portal)…</string>
+    <string name="search_prompt">Tüm mağazalardaki en ucuz fiyatları görmek için oyun adı arayın.</string>
+    <string name="search_empty">\"%s\" için oyun bulunamadı.</string>
+    <string name="search_cheapest_label">En ucuz: %s</string>
+
+    <!-- Oyun Detay Ekranı -->
+    <string name="detail_metacritic">Metacritic</string>
+    <string name="detail_steam_rating">Steam Puanı</string>
+    <string name="detail_not_available">Yok</string>
+    <string name="detail_cheapest_ever">Tarihi En Düşük: %s</string>
+    <string name="detail_store_prices">Mağazalardaki Fiyatlar</string>
+    <string name="detail_add_watchlist">Takip Listesine Ekle</string>
+    <string name="detail_remove_watchlist">Takipten Çıkar</string>
+    <string name="detail_buy_now">Satın Al</string>
+    <string name="detail_buy_short">Satın Al</string>
+    <string name="detail_no_deals">Bu oyun için aktif mağaza fiyatı bulunamadı.</string>
+    <string name="detail_added_toast">Takip listesine eklendi</string>
+    <string name="detail_removed_toast">Takip listesinden çıkarıldı</string>
+    <string name="detail_browser_error">Bağlantıyı açacak tarayıcı uygulaması bulunamadı.</string>
+    <string name="detail_store_unknown">Mağaza #%s</string>
+
+    <!-- Takip Listesi Ekranı -->
+    <string name="watchlist_empty_title">Takip listeniz boş</string>
+    <string name="watchlist_empty_subtitle">Fiyat düşüşlerinden haberdar olmak için Fırsatlar veya Arama ekranından oyun ekleyin.</string>
+    <string name="watchlist_added_price">Eklenen: %s</string>
+    <string name="watchlist_current_price">Güncel: %s</string>
+    <string name="watchlist_target_price">Hedef: %s</string>
+    <string name="watchlist_set_target">Hedef Fiyat</string>
+    <string name="watchlist_target_dialog_title">Hedef Fiyat ($)</string>
+    <string name="watchlist_target_dialog_hint">Fiyat bu değere veya altına düştüğünde bildir (USD)</string>
+    <string name="watchlist_target_save">Kaydet</string>
+    <string name="watchlist_target_clear">Temizle</string>
+    <string name="watchlist_target_cancel">İptal</string>
+    <string name="watchlist_target_invalid">Lütfen geçerli bir fiyat girin.</string>
+    <string name="watchlist_removed_snackbar">%s takipten çıkarıldı</string>
+    <string name="action_undo">Geri Al</string>
+    <string name="watchlist_check_now">Fiyatları Kontrol Et</string>
+    <string name="watchlist_checking">Güncel fiyatlar kontrol ediliyor…</string>
+    <string name="watchlist_checked_done">Takip listesi fiyatları güncellendi.</string>
+    <string name="watchlist_swipe_hint">Silmek için oyunu sola veya sağa kaydırın</string>
+
+    <!-- Geçmiş Ekranı -->
+    <string name="history_empty_title">Henüz fiyat düşüşü geçmişi yok</string>
+    <string name="history_empty_subtitle">Takip ettiğiniz oyunların fiyatı düştüğünde burada listelenir.</string>
+    <string name="history_price_change">%1$s → %2$s</string>
+    <string name="history_clear_all">Geçmişi Temizle</string>
+    <string name="history_clear_confirm_title">Geçmişi Temizle</string>
+    <string name="history_clear_confirm_message">Tüm fiyat düşüşü bildirim geçmişi silinsin mi?</string>
+    <string name="action_delete">Sil</string>
+
+    <!-- Bildirimler ve İzinler -->
+    <string name="notification_channel_name">Fiyat Düşüşü Bildirimleri</string>
+    <string name="notification_channel_desc">Takip listenizdeki oyunların fiyatı düştüğünde bildirim gönderir.</string>
+    <string name="notification_title_price_drop">Fiyat Düştü: %s</string>
+    <string name="notification_body_price_drop">%1$s → %2$s fiyatına düştü!</string>
+    <string name="notification_body_target_hit">Hedef fiyatınıza ulaştı! Yeni fiyat: %1$s (Eski: %2$s).</string>
+    <string name="permission_notification_rationale">Takip ettiğiniz oyunların fiyatı düştüğünde bildirim almak için izin verin.</string>
+
+    <!-- Hata Mesajları -->
+    <string name="error_no_internet">İnternet bağlantısı yok. Lütfen bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="error_api_generic">Sunucudan veriler alınamadı. Lütfen tekrar deneyin.</string>
+    <string name="error_timeout">Bağlantı zaman aşımına uğradı. Lütfen tekrar deneyin.</string>
+
+    <!-- İçerik Açıklamaları -->
+    <string name="cd_game_cover">Oyun kapak görseli</string>
+    <string name="cd_store_icon">Mağaza simgesi</string>
+    <string name="cd_target_price">Hedef fiyatı düzenle</string>
+</resources>

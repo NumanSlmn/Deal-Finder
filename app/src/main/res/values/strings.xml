@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DealFinder</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_deals">Deals</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_watchlist">Watchlist</string>
+    <string name="nav_history">History</string>
+    <string name="title_game_detail">Game Details</string>
+
+    <!-- Home (Deals) Screen -->
+    <string name="home_section_title">Biggest Discounts</string>
+    <string name="filter_all_stores">All Stores</string>
+    <string name="filter_steam">Steam</string>
+    <string name="filter_epic">Epic Games</string>
+    <string name="filter_gog">GOG</string>
+    <string name="filter_free_only">Free Only</string>
+    <string name="label_free">FREE</string>
+    <string name="label_metacritic_format">MC %s</string>
+    <string name="label_discount_format">-%d%%</string>
+    <string name="empty_deals">No deals found matching your filters.</string>
+    <string name="retry">Retry</string>
+
+    <!-- Search Screen -->
+    <string name="search_hint">Search games (e.g. Witcher, Portal)…</string>
+    <string name="search_prompt">Type a game title to find the cheapest prices across stores.</string>
+    <string name="search_empty">No games found for \"%s\".</string>
+    <string name="search_cheapest_label">Cheapest: %s</string>
+
+    <!-- Detail Screen -->
+    <string name="detail_metacritic">Metacritic</string>
+    <string name="detail_steam_rating">Steam Rating</string>
+    <string name="detail_not_available">N/A</string>
+    <string name="detail_cheapest_ever">Historical Low: %s</string>
+    <string name="detail_store_prices">Prices Across Stores</string>
+    <string name="detail_add_watchlist">Add to Watchlist</string>
+    <string name="detail_remove_watchlist">Remove from Watchlist</string>
+    <string name="detail_buy_now">Buy Now</string>
+    <string name="detail_buy_short">Buy</string>
+    <string name="detail_no_deals">No active store prices available for this game.</string>
+    <string name="detail_added_toast">Added to watchlist</string>
+    <string name="detail_removed_toast">Removed from watchlist</string>
+    <string name="detail_browser_error">No browser app found to open the deal link.</string>
+    <string name="detail_store_unknown">Store #%s</string>
+
+    <!-- Watchlist Screen -->
+    <string name="watchlist_empty_title">Your watchlist is empty</string>
+    <string name="watchlist_empty_subtitle">Add games from Deals or Search to track price drops automatically.</string>
+    <string name="watchlist_added_price">Added: %s</string>
+    <string name="watchlist_current_price">Current: %s</string>
+    <string name="watchlist_target_price">Target: %s</string>
+    <string name="watchlist_set_target">Set Target Price</string>
+    <string name="watchlist_target_dialog_title">Target Price ($)</string>
+    <string name="watchlist_target_dialog_hint">Notify when price drops to or below (USD)</string>
+    <string name="watchlist_target_save">Save</string>
+    <string name="watchlist_target_clear">Clear</string>
+    <string name="watchlist_target_cancel">Cancel</string>
+    <string name="watchlist_target_invalid">Please enter a valid price.</string>
+    <string name="watchlist_removed_snackbar">%s removed from watchlist</string>
+    <string name="action_undo">Undo</string>
+    <string name="watchlist_check_now">Check Prices</string>
+    <string name="watchlist_checking">Checking latest prices…</string>
+    <string name="watchlist_checked_done">Watchlist prices updated.</string>
+    <string name="watchlist_swipe_hint">Swipe left or right to remove a game</string>
+
+    <!-- History Screen -->
+    <string name="history_empty_title">No price drop history yet</string>
+    <string name="history_empty_subtitle">When a tracked game drops in price, it will appear here.</string>
+    <string name="history_price_change">%1$s → %2$s</string>
+    <string name="history_clear_all">Clear History</string>
+    <string name="history_clear_confirm_title">Clear History</string>
+    <string name="history_clear_confirm_message">Are you sure you want to delete all price drop notifications?</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Notifications & Permissions -->
+    <string name="notification_channel_name">Price Drop Alerts</string>
+    <string name="notification_channel_desc">Notifications when games in your watchlist drop in price.</string>
+    <string name="notification_title_price_drop">Price Drop: %s</string>
+    <string name="notification_body_price_drop">Dropped from %1$s to %2$s!</string>
+    <string name="notification_body_target_hit">Hit your target price! Now %1$s (was %2$s).</string>
+    <string name="permission_notification_rationale">Enable notifications to get alerted when your tracked games drop in price.</string>
+
+    <!-- Error Messages -->
+    <string name="error_no_internet">No internet connection. Please check your network and try again.</string>
+    <string name="error_api_generic">Could not load data from the server. Please try again.</string>
+    <string name="error_timeout">Connection timed out. Please try again.</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_game_cover">Game cover image</string>
+    <string name="cd_store_icon">Store icon</string>
+    <string name="cd_target_price">Edit target price</string>
+</resources>
