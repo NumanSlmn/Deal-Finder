@@ -71,6 +71,11 @@ public class DetailViewModel extends AndroidViewModel {
         return repository.isGameInWatchlist(gameId);
     }
 
+    /** Fiyatı bilinen ve 0'dan büyük oyunlar takip edilebilir; bedava oyunlar edilemez. */
+    public static boolean canTrackPrice(boolean priceKnown, double currentPrice) {
+        return priceKnown && currentPrice > 0.001;
+    }
+
     public void addToWatchlist(
             String gameId,
             String title,
@@ -79,6 +84,9 @@ public class DetailViewModel extends AndroidViewModel {
             @Nullable String cheapestDealId,
             @Nullable String storeId
     ) {
+        if (!canTrackPrice(true, currentPrice)) {
+            return; // bedava oyun takip listesine girmez
+        }
         long now = System.currentTimeMillis();
         WatchlistEntity entity = new WatchlistEntity(
                 gameId,

@@ -38,6 +38,10 @@ public interface WatchlistDao {
     @Query("SELECT * FROM watchlist WHERE game_id = :gameId LIMIT 1")
     LiveData<WatchlistEntity> getWatchlistItemByIdLive(String gameId);
 
+    /** Arka plan thread'inde tek kaydı senkron okur; yoksa null. */
+    @Query("SELECT * FROM watchlist WHERE game_id = :gameId LIMIT 1")
+    WatchlistEntity getWatchlistItemByIdSync(String gameId);
+
     @Query("SELECT EXISTS(SELECT 1 FROM watchlist WHERE game_id = :gameId)")
     LiveData<Boolean> isGameInWatchlistLive(String gameId);
 

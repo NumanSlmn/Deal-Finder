@@ -10,6 +10,7 @@ import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.http.GET;
+import retrofit2.http.Header;
 import retrofit2.http.Query;
 
 /**
@@ -23,6 +24,7 @@ public interface ApiService {
      */
     @GET("deals")
     Call<List<Deal>> getDeals(
+            @Header("Cache-Control") String cacheControl,
             @Query("storeID") String storeId,
             @Query("upperPrice") Integer upperPrice,
             @Query("pageSize") int pageSize,

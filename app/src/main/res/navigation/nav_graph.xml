@@ -46,9 +46,22 @@
     </fragment>
 
     <fragment
+        android:id="@+id/assistantFragment"
+        android:name="com.example.dealfinder.ui.assistant.AssistantFragment"
+        android:label="@string/nav_assistant"
+        tools:layout="@layout/fragment_assistant" />
+
+    <fragment
         android:id="@+id/detailFragment"
         android:name="com.example.dealfinder.ui.detail.DetailFragment"
         android:label="@string/title_game_detail"
         tools:layout="@layout/fragment_detail" />
+
+    <!-- Sürekli ücretsiz (free-to-play) oyun detayı; Ana Sayfa ve Arama'dan açılır -->
+    <fragment
+        android:id="@+id/freeGameDetailFragment"
+        android:name="com.example.dealfinder.ui.freegame.FreeGameDetailFragment"
+        android:label="@string/free_detail_title"
+        tools:layout="@layout/fragment_free_game_detail" />
 
 </navigation>

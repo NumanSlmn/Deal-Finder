@@ -15,7 +15,7 @@
     <string name="filter_steam">Steam</string>
     <string name="filter_epic">Epic Games</string>
     <string name="filter_gog">GOG</string>
-    <string name="filter_free_only">Sadece Ücretsiz</string>
+    <string name="filter_free_only">Şimdi Bedava</string>
     <string name="label_free">ÜCRETSİZ</string>
     <string name="label_metacritic_format">MC %s</string>
     <string name="label_discount_format">-%%%d</string>
@@ -90,4 +90,52 @@
     <string name="cd_game_cover">Oyun kapak görseli</string>
     <string name="cd_store_icon">Mağaza simgesi</string>
     <string name="cd_target_price">Hedef fiyatı düzenle</string>
+
+    <!-- Evren Asistan (EVREN AI) -->
+    <string name="nav_assistant">Asistan</string>
+    <string name="assistant_powered_by">Evren Asistan · EVREN AI ile</string>
+    <string name="assistant_welcome">Merhaba! Ben Evren Asistan. Bugünün en iyi fırsatlarını ve takip listeni görebiliyorum. Oyun önerisi, fiyat karşılaştırması ya da şimdi mi almalı yoksa beklemeli mi, bana sorabilirsin.</string>
+    <string name="assistant_suggestion_1">10 doların altında iyi bir oyun öner</string>
+    <string name="assistant_suggestion_2">Takip listemden şimdi almam gereken var mı?</string>
+    <string name="assistant_suggestion_3">Şu an en iyi ücretsiz oyun hangisi?</string>
+    <string name="assistant_input_hint">Evren Asistan\'a sor…</string>
+    <string name="assistant_send">Gönder</string>
+    <string name="assistant_clear">Yeni sohbet</string>
+    <string name="assistant_typing">Evren Asistan yazıyor…</string>
+    <string name="assistant_not_configured">EVREN AI ayarlı değil. local.properties dosyasına evren.apiKey, evren.baseUrl ve evren.model ekleyip uygulamayı yeniden derleyin.</string>
+    <string name="assistant_error_not_configured">EVREN AI henüz ayarlanmadı (API anahtarı, adres veya model eksik).</string>
+    <string name="assistant_error_auth">EVREN API anahtarını reddetti. Lütfen evren.apiKey değerini kontrol edin.</string>
+    <string name="assistant_error_endpoint">EVREN adresi veya modeli bulunamadı. Lütfen evren.baseUrl ve evren.model değerlerini kontrol edin.</string>
+    <string name="assistant_error_quota">EVREN istek limiti veya kredisi doldu. Lütfen daha sonra tekrar deneyin.</string>
+    <string name="assistant_error_network">EVREN\'e ulaşılamadı. Lütfen bağlantınızı kontrol edin.</string>
+    <string name="assistant_error_empty">EVREN boş bir yanıt döndürdü. Lütfen tekrar deneyin.</string>
+    <string name="assistant_error_generic">EVREN ile konuşurken bir sorun oluştu. Lütfen tekrar deneyin.</string>
+
+    <!-- Akıllı arama -->
+    <string name="search_hint_alias">“%1$s” için “%2$s” de arandı</string>
+    <string name="search_hint_ai">Evren AI “%1$s” aramasını şöyle yorumladı: %2$s</string>
+
+    <!-- Ücretsiz (free-to-play) oyunlar - FreeToGame -->
+    <string name="filter_free_to_play">Ücretsiz Oyunlar</string>
+    <string name="free_to_play_price">Ücretsiz</string>
+    <string name="free_to_play_attribution">Ücretsiz oyun verileri: FreeToGame.com</string>
+    <string name="free_to_play_section">Ücretsiz Oyunlar</string>
+    <string name="error_no_browser">Bu bağlantıyı açacak uygulama bulunamadı.</string>
+
+    <!-- Ücretsiz oyun detay ekranı -->
+    <string name="free_detail_title">Ücretsiz Oyun</string>
+    <string name="free_detail_play">Ücretsiz oyna</string>
+    <string name="free_detail_play_hint">Oyunun resmi sayfası tarayıcıda açılır.</string>
+    <string name="free_detail_publisher">Yayıncı: %s</string>
+    <string name="free_detail_developer">Geliştirici: %s</string>
+    <string name="free_detail_release">Çıkış: %s</string>
+    <string name="free_detail_about">Hakkında</string>
+    <string name="free_detail_requirements">Minimum sistem gereksinimleri</string>
+    <string name="req_os">İşletim sistemi</string>
+    <string name="req_cpu">İşlemci</string>
+    <string name="req_memory">Bellek</string>
+    <string name="req_graphics">Ekran kartı</string>
+    <string name="req_storage">Depolama</string>
+    <string name="free_detail_desc_error">Ayrıntılı açıklama yüklenemedi.</string>
+    <string name="detail_free_no_tracking">Şu an bedava; fiyat takibine gerek yok.</string>
 </resources>

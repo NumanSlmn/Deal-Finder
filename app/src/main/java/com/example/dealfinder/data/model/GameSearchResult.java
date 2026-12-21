@@ -53,4 +53,45 @@ public class GameSearchResult {
     public String getThumb() {
         return thumb;
     }
+
+    // ---- Ücretsiz (FreeToGame) sonuçlar ----
+    // transient: Gson bu alanları CheapShark cevabından okumaz/yazmaz
+
+    /** Ücretsiz oyunsa oyunun sayfası; CheapShark sonuçlarında null. */
+    private transient String freeGameUrl;
+    private transient String freeGameGenre;
+    private transient FreeGame freeGame;
+
+    /**
+     * FreeToGame oyununu arama listesinde gösterilecek sonuca çevirir.
+     */
+    public static GameSearchResult fromFreeGame(FreeGame game) {
+        GameSearchResult result = new GameSearchResult();
+        result.gameID = "f2p-" + game.getId();
+        result.external = game.getTitle();
+        result.thumb = game.getThumbnail();
+        result.cheapest = "0";
+        result.freeGameUrl = game.getGameUrl();
+        result.freeGameGenre = game.getGenre();
+        result.freeGame = game;
+        return result;
+    }
+
+    /** Sürekli ücretsiz (free-to-play) oyunsa true; detay yerine oyun sayfası açılır. */
+    public boolean isFreeToPlay() {
+        return freeGameUrl != null || (gameID != null && gameID.startsWith("f2p-"));
+    }
+
+    public String getFreeGameUrl() {
+        return freeGameUrl;
+    }
+
+    public String getFreeGameGenre() {
+        return freeGameGenre;
+    }
+
+    /** Ücretsiz sonucun kaynak FreeToGame kaydı; CheapShark sonuçlarında null. */
+    public FreeGame getFreeGame() {
+        return freeGame;
+    }
 }

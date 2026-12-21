@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.example.dealfinder.util.ImageUrls;
 import com.example.dealfinder.R;
 import com.example.dealfinder.data.model.GameSearchResult;
 import com.example.dealfinder.databinding.ItemSearchGameBinding;
@@ -62,7 +63,7 @@ public class SearchAdapter extends ListAdapter<GameSearchResult, SearchAdapter.S
             Context context = binding.getRoot().getContext();
 
             Glide.with(binding.ivGameThumb)
-                    .load(game.getThumb())
+                    .load(ImageUrls.forList(game.getThumb()))
                     .placeholder(R.drawable.ic_placeholder_game)
                     .error(R.drawable.ic_placeholder_game)
                     .centerCrop()
@@ -70,8 +71,17 @@ public class SearchAdapter extends ListAdapter<GameSearchResult, SearchAdapter.S
 
             binding.tvGameTitle.setText(game.getTitle());
 
-            String cheapestText = PriceFormatter.formatPrice(context, game.getCheapestPriceValue());
-            binding.tvCheapestPrice.setText(context.getString(R.string.search_cheapest_label, cheapestText));
+            if (game.isFreeToPlay()) {
+                // Sürekli ücretsiz oyun: fiyat yerine "Ücretsiz · Tür"
+                String genre = game.getFreeGameGenre();
+                String label = context.getString(R.string.free_to_play_price);
+                binding.tvCheapestPrice.setText(genre != null && !genre.trim().isEmpty()
+                        ? label + " · " + genre.trim()
+                        : label);
+            } else {
+                String cheapestText = PriceFormatter.formatPrice(context, game.getCheapestPriceValue());
+                binding.tvCheapestPrice.setText(context.getString(R.string.search_cheapest_label, cheapestText));
+            }
 
             binding.getRoot().setOnClickListener(v -> {
                 if (listener != null) {

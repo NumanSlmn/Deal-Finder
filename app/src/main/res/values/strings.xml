@@ -15,7 +15,7 @@
     <string name="filter_steam">Steam</string>
     <string name="filter_epic">Epic Games</string>
     <string name="filter_gog">GOG</string>
-    <string name="filter_free_only">Free Only</string>
+    <string name="filter_free_only">Free Now</string>
     <string name="label_free">FREE</string>
     <string name="label_metacritic_format">MC %s</string>
     <string name="label_discount_format">-%d%%</string>
@@ -90,4 +90,52 @@
     <string name="cd_game_cover">Game cover image</string>
     <string name="cd_store_icon">Store icon</string>
     <string name="cd_target_price">Edit target price</string>
+
+    <!-- Evren Asistan (EVREN AI) -->
+    <string name="nav_assistant">Assistant</string>
+    <string name="assistant_powered_by">Evren Assistant · EVREN AI</string>
+    <string name="assistant_welcome">Hi! I\'m Evren Assistant. I can see today\'s best deals and your watchlist. Ask me for game recommendations, price comparisons or whether to buy now or wait.</string>
+    <string name="assistant_suggestion_1">Recommend a great game under $10</string>
+    <string name="assistant_suggestion_2">Should I buy anything on my watchlist now?</string>
+    <string name="assistant_suggestion_3">What\'s the best free game right now?</string>
+    <string name="assistant_input_hint">Ask Evren Assistant…</string>
+    <string name="assistant_send">Send</string>
+    <string name="assistant_clear">New chat</string>
+    <string name="assistant_typing">Evren Assistant is typing…</string>
+    <string name="assistant_not_configured">EVREN AI is not set up. Add evren.apiKey, evren.baseUrl and evren.model to local.properties and rebuild the app.</string>
+    <string name="assistant_error_not_configured">EVREN AI is not set up yet (missing API key, address or model).</string>
+    <string name="assistant_error_auth">EVREN rejected the API key. Please check evren.apiKey.</string>
+    <string name="assistant_error_endpoint">EVREN address or model not found. Please check evren.baseUrl and evren.model.</string>
+    <string name="assistant_error_quota">EVREN request limit or credit reached. Please try again later.</string>
+    <string name="assistant_error_network">Could not reach EVREN. Please check your connection.</string>
+    <string name="assistant_error_empty">EVREN returned an empty answer. Please try again.</string>
+    <string name="assistant_error_generic">Something went wrong while talking to EVREN. Please try again.</string>
+
+    <!-- Akıllı arama -->
+    <string name="search_hint_alias">Also searched “%2$s” for “%1$s”</string>
+    <string name="search_hint_ai">Evren AI read “%1$s” as: %2$s</string>
+
+    <!-- Ücretsiz (free-to-play) oyunlar - FreeToGame -->
+    <string name="filter_free_to_play">Free Games</string>
+    <string name="free_to_play_price">Free</string>
+    <string name="free_to_play_attribution">Free-to-play data: FreeToGame.com</string>
+    <string name="free_to_play_section">Free-to-Play Games</string>
+    <string name="error_no_browser">No app found to open this link.</string>
+
+    <!-- Ücretsiz oyun detay ekranı -->
+    <string name="free_detail_title">Free Game</string>
+    <string name="free_detail_play">Play for free</string>
+    <string name="free_detail_play_hint">Opens the official game page in your browser.</string>
+    <string name="free_detail_publisher">Publisher: %s</string>
+    <string name="free_detail_developer">Developer: %s</string>
+    <string name="free_detail_release">Released: %s</string>
+    <string name="free_detail_about">About</string>
+    <string name="free_detail_requirements">Minimum requirements</string>
+    <string name="req_os">OS</string>
+    <string name="req_cpu">Processor</string>
+    <string name="req_memory">Memory</string>
+    <string name="req_graphics">Graphics</string>
+    <string name="req_storage">Storage</string>
+    <string name="free_detail_desc_error">The full description could not be loaded.</string>
+    <string name="detail_free_no_tracking">Free right now — no need to track the price.</string>
 </resources>

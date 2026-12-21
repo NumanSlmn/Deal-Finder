@@ -11,6 +11,11 @@ public final class Constants {
 
     // CheapShark API adresleri
     public static final String BASE_URL = "https://www.cheapshark.com/api/1.0/";
+
+    /** Ücretsiz (free-to-play) PC oyunları kaynağı; anahtar gerektirmez. */
+    public static final String FREETOGAME_BASE_URL = "https://www.freetogame.com/api/";
+    public static final String FREETOGAME_PLATFORM_PC = "pc";
+    public static final String FREETOGAME_SORT_POPULARITY = "popularity";
     public static final String CHEAPSHARK_WEB_BASE = "https://www.cheapshark.com";
     public static final String REDIRECT_URL_PREFIX = "https://www.cheapshark.com/redirect?dealID=";
 

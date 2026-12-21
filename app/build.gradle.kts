@@ -1,6 +1,16 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
+
+// EVREN AI ayarları local.properties dosyasından okunur (bu dosya git'e gönderilmez).
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun evrenProp(key: String): String =
+    (localProps.getProperty(key) ?: "").replace("\\", "\\\\").replace("\"", "\\\"")
 
 android {
     namespace = "com.example.dealfinder"
@@ -14,6 +24,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "EVREN_API_KEY", "\"${evrenProp("evren.apiKey")}\"")
+        buildConfigField("String", "EVREN_BASE_URL", "\"${evrenProp("evren.baseUrl")}\"")
+        buildConfigField("String", "EVREN_MODEL", "\"${evrenProp("evren.model")}\"")
     }
 
     buildTypes {
@@ -33,6 +47,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
