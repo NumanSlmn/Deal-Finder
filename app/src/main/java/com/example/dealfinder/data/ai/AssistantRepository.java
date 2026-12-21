@@ -117,6 +117,7 @@ public class AssistantRepository {
             Response<List<Deal>> response = RetrofitClient.getApiService().getDeals(
                     null,
                     null,
+                    null,
                     AssistantPromptBuilder.MAX_DEALS,
                     Constants.SORT_BY_SAVINGS,
                     Constants.ON_SALE_FLAG

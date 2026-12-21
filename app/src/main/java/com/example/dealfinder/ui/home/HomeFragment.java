@@ -57,7 +57,7 @@ public class HomeFragment extends Fragment {
         binding.rvDeals.setAdapter(dealAdapter);
 
         // Pull-to-refresh yenileme
-        binding.swipeRefresh.setOnRefreshListener(() -> viewModel.loadDeals());
+        binding.swipeRefresh.setOnRefreshListener(() -> viewModel.refreshDeals());
         binding.btnRetry.setOnClickListener(v -> viewModel.loadDeals());
     }
 

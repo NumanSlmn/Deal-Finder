@@ -94,6 +94,18 @@ public class SearchFragment extends Fragment {
     }
 
     private void observeViewModel() {
+        viewModel.getOutcome().observe(getViewLifecycleOwner(), outcome -> {
+            if (outcome == null || outcome.getInterpretedAs() == null) {
+                binding.tvSearchHint.setVisibility(View.GONE);
+                return;
+            }
+            int format = outcome.isFromAi()
+                    ? R.string.search_hint_ai
+                    : R.string.search_hint_alias;
+            binding.tvSearchHint.setText(getString(format, viewModel.getLastQuery(), outcome.getInterpretedAs()));
+            binding.tvSearchHint.setVisibility(View.VISIBLE);
+        });
+
         viewModel.getSearchResults().observe(getViewLifecycleOwner(), resource -> {
             if (resource == null) {
                 binding.progressBar.setVisibility(View.GONE);

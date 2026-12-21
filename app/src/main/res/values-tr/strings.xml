@@ -110,4 +110,8 @@
     <string name="assistant_error_network">EVREN\'e ulaşılamadı. Lütfen bağlantınızı kontrol edin.</string>
     <string name="assistant_error_empty">EVREN boş bir yanıt döndürdü. Lütfen tekrar deneyin.</string>
     <string name="assistant_error_generic">EVREN ile konuşurken bir sorun oluştu. Lütfen tekrar deneyin.</string>
+
+    <!-- Akıllı arama -->
+    <string name="search_hint_alias">“%1$s” için “%2$s” de arandı</string>
+    <string name="search_hint_ai">Evren AI “%1$s” aramasını şöyle yorumladı: %2$s</string>
 </resources>

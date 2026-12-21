@@ -29,6 +29,26 @@
             app:queryHint="@string/search_hint" />
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Akıllı arama ipucu: "fifa" için "EA SPORTS FC" de arandı vb. -->
+    <TextView
+        android:id="@+id/tvSearchHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="10dp"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="@color/neon_cyan"
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/ic_assistant"
+        app:drawableTint="@color/neon_cyan"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/searchCard"
+        tools:text="“fifa” için EA SPORTS FC de arandı"
+        tools:visibility="visible" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSearchResults"
         android:layout_width="0dp"
@@ -40,7 +60,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/searchCard"
+        app:layout_constraintTop_toBottomOf="@id/tvSearchHint"
         tools:listitem="@layout/item_search_game" />
 
     <ProgressBar

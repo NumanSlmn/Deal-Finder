@@ -32,7 +32,7 @@ public class HomeViewModel extends AndroidViewModel {
         super(application);
         repository = DealRepository.getInstance(application);
         // Başlangıçta mağaza listesini ve tüm fırsatları yükle
-        repository.fetchStores();
+        // Mağaza listesi getStoresMap() ile tek sefer istenir; burada fırsatları yükle
         loadDeals();
     }
 
@@ -80,6 +80,12 @@ public class HomeViewModel extends AndroidViewModel {
      * Mevcut filtrelerle fırsat listesini yeniden yükler (pull-to-refresh ve tekrar dene için).
      */
     public void loadDeals() {
+        repository.fetchStores(); // zaten yüklendiyse hiçbir şey yapmaz
         repository.loadDeals(selectedStoreId, freeOnly, dealsLiveData);
+    }
+
+    /** Aşağı çekip yenileme: önbelleği atlayıp sunucudan güncel listeyi ister. */
+    public void refreshDeals() {
+        repository.loadDeals(selectedStoreId, freeOnly, true, dealsLiveData);
     }
 }

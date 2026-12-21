@@ -1,6 +1,7 @@
 package com.example.dealfinder.data.repository;
 
 import android.content.Context;
+import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -9,6 +10,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.dealfinder.R;
+import com.example.dealfinder.data.ai.EvrenTitleSuggester;
 import com.example.dealfinder.data.local.AppDatabase;
 import com.example.dealfinder.data.local.HistoryEntity;
 import com.example.dealfinder.data.local.WatchlistDao;
@@ -22,14 +24,22 @@ import com.example.dealfinder.data.remote.ApiService;
 import com.example.dealfinder.data.remote.RetrofitClient;
 import com.example.dealfinder.util.Constants;
 import com.example.dealfinder.util.NotificationHelper;
+import com.example.dealfinder.util.SearchQueryExpander;
 
 import java.io.IOException;
 import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -48,6 +58,17 @@ public class DealRepository {
     private final WatchlistDao watchlistDao;
     private final MutableLiveData<Map<String, Store>> storesMapLiveData = new MutableLiveData<>(Collections.emptyMap());
     private volatile boolean storesLoaded = false;
+    /** Mağaza listesi isteği sürerken ikinci bir istek gönderilmesini önler. */
+    private final AtomicBoolean storesLoading = new AtomicBoolean(false);
+    /** Akıllı aramadaki paralel sorgular için iş parçacığı havuzu. */
+    private final ExecutorService searchExecutor = Executors.newFixedThreadPool(2);
+
+    /** Akıllı arama sonucunu bildiren geri çağırım (arka plan thread'inden çağrılır). */
+    public interface SearchCallback {
+        void onResult(@NonNull SearchOutcome outcome);
+
+        void onError(@StringRes int messageResId);
+    }
 
     private DealRepository(Context context) {
         this.appContext = context.getApplicationContext();
@@ -79,6 +100,9 @@ public class DealRepository {
     }
 
     public void fetchStores() {
+        if (storesLoaded || !storesLoading.compareAndSet(false, true)) {
+            return;
+        }
         apiService.getStores().enqueue(new Callback<List<Store>>() {
             @Override
             public void onResponse(@NonNull Call<List<Store>> call, @NonNull Response<List<Store>> response) {
@@ -90,11 +114,13 @@ public class DealRepository {
                     storesLoaded = true;
                     storesMapLiveData.postValue(map);
                 }
+                storesLoading.set(false);
             }
 
             @Override
             public void onFailure(@NonNull Call<List<Store>> call, @NonNull Throwable t) {
                 // Mağaza listesi alınamazsa uygulama çalışmaya devam eder, sonraki çağrıda tekrar denenir
+                storesLoading.set(false);
             }
         });
     }
@@ -107,10 +133,23 @@ public class DealRepository {
             boolean freeOnly,
             MutableLiveData<Resource<List<Deal>>> targetLiveData
     ) {
+        loadDeals(storeId, freeOnly, false, targetLiveData);
+    }
+
+    /**
+     * @param forceRefresh true ise HTTP önbelleği atlanır (aşağı çekip yenileme için).
+     */
+    public void loadDeals(
+            @Nullable String storeId,
+            boolean freeOnly,
+            boolean forceRefresh,
+            MutableLiveData<Resource<List<Deal>>> targetLiveData
+    ) {
         targetLiveData.setValue(Resource.loading(null));
         Integer upperPrice = freeOnly ? 0 : null;
 
         apiService.getDeals(
+                forceRefresh ? "no-cache" : null,
                 storeId,
                 upperPrice,
                 Constants.DEFAULT_PAGE_SIZE,
@@ -156,6 +195,90 @@ public class DealRepository {
                 targetLiveData.postValue(Resource.error(resolveErrorResId(t), null));
             }
         });
+    }
+
+    /**
+     * Akıllı arama: kısaltma/eski ad tablosundan üretilen sorguları paralel gönderir,
+     * sonuçları birleştirir; hiç sonuç yoksa EVREN yapay zekasından resmi başlıkları ister.
+     */
+    public void searchGamesSmart(@NonNull String query, @NonNull SearchCallback callback) {
+        searchExecutor.execute(() -> {
+            List<String> queries = SearchQueryExpander.expand(query);
+            if (queries.isEmpty()) {
+                callback.onResult(new SearchOutcome(Collections.emptyList(), null, false));
+                return;
+            }
+            SearchBatch batch = runSearchQueries(queries);
+            if (batch.results.isEmpty() && batch.allFailed) {
+                callback.onError(resolveErrorResId(batch.lastError));
+                return;
+            }
+            if (!batch.results.isEmpty()) {
+                callback.onResult(new SearchOutcome(batch.results, batch.interpretedAs(queries.get(0)), false));
+                return;
+            }
+            // Tablo da sonuç vermedi: EVREN'e kullanıcının ne kastettiğini sor
+            List<String> aiTitles = EvrenTitleSuggester.suggestTitles(query);
+            if (aiTitles.isEmpty()) {
+                callback.onResult(new SearchOutcome(Collections.emptyList(), null, false));
+                return;
+            }
+            SearchBatch aiBatch = runSearchQueries(aiTitles);
+            callback.onResult(new SearchOutcome(aiBatch.results, TextUtils.join(", ", aiTitles), true));
+        });
+    }
+
+    /** Sorguları paralel çalıştırır, sonuçları sırayı koruyarak ve tekrarsız birleştirir. */
+    private SearchBatch runSearchQueries(List<String> queries) {
+        List<Future<List<GameSearchResult>>> futures = new ArrayList<>();
+        for (String q : queries) {
+            futures.add(SEARCH_IO.submit(() -> {
+                Response<List<GameSearchResult>> r = apiService.searchGames(q).execute();
+                if (!r.isSuccessful()) {
+                    throw new IOException("HTTP " + r.code());
+                }
+                return r.body() == null ? Collections.<GameSearchResult>emptyList() : r.body();
+            }));
+        }
+        SearchBatch batch = new SearchBatch();
+        Map<String, GameSearchResult> merged = new LinkedHashMap<>();
+        int failures = 0;
+        for (int i = 0; i < futures.size(); i++) {
+            try {
+                List<GameSearchResult> part = futures.get(i).get(30, TimeUnit.SECONDS);
+                if (!part.isEmpty() && i > 0) {
+                    batch.matchedQueries.add(queries.get(i));
+                }
+                for (GameSearchResult g : part) {
+                    String key = g.getGameID() != null ? g.getGameID() : g.getTitle();
+                    if (key != null && !merged.containsKey(key)) {
+                        merged.put(key, g);
+                    }
+                }
+            } catch (Exception e) {
+                failures++;
+                batch.lastError = e.getCause() != null ? e.getCause() : e;
+            }
+        }
+        batch.results = new ArrayList<>(merged.values());
+        batch.allFailed = failures == futures.size();
+        return batch;
+    }
+
+    /** Paralel ağ istekleri için ayrı havuz (akıllı arama havuzunun kilitlenmesini önler). */
+    private static final ExecutorService SEARCH_IO = Executors.newFixedThreadPool(SearchQueryExpander.MAX_QUERIES);
+
+    private static final class SearchBatch {
+        List<GameSearchResult> results = Collections.emptyList();
+        final List<String> matchedQueries = new ArrayList<>();
+        boolean allFailed;
+        Throwable lastError;
+
+        /** Özgün sorgu dışında sonuç veren sorgular varsa bunları döndürür. */
+        @Nullable
+        String interpretedAs(String original) {
+            return matchedQueries.isEmpty() ? null : TextUtils.join(", ", matchedQueries);
+        }
     }
 
     /**
@@ -228,8 +351,46 @@ public class DealRepository {
         AppDatabase.databaseWriteExecutor.execute(() -> watchlistDao.deleteByGameId(gameId));
     }
 
+    /**
+     * Hedef fiyatı kaydeder. Güncel fiyat zaten hedefe eşit veya altındaysa
+     * 6 saatlik kontrolü beklemeden hemen bildirim gönderir ve geçmişe yazar.
+     */
     public void updateTargetPrice(String gameId, @Nullable Double targetPrice) {
-        AppDatabase.databaseWriteExecutor.execute(() -> watchlistDao.updateTargetPrice(gameId, targetPrice));
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            watchlistDao.updateTargetPrice(gameId, targetPrice);
+            if (targetPrice == null) {
+                return;
+            }
+            WatchlistEntity item = watchlistDao.getWatchlistItemByIdSync(gameId);
+            if (item == null || !isTargetAlreadyReached(item.getCurrentPrice(), targetPrice)) {
+                return;
+            }
+            watchlistDao.insertHistoryItem(new HistoryEntity(
+                    item.getGameId(),
+                    item.getTitle(),
+                    item.getThumb(),
+                    item.getAddedPrice(),
+                    item.getCurrentPrice(),
+                    item.getCheapestDealId(),
+                    item.getStoreId(),
+                    System.currentTimeMillis()
+            ));
+            NotificationHelper.showPriceDropNotification(
+                    appContext,
+                    item.getGameId(),
+                    item.getTitle(),
+                    item.getThumb(),
+                    item.getCheapestDealId(),
+                    item.getAddedPrice(),
+                    item.getCurrentPrice(),
+                    true
+            );
+        });
+    }
+
+    /** Güncel fiyat hedefe eşit veya altındaysa true (kuruş yuvarlama payıyla). */
+    static boolean isTargetAlreadyReached(double currentPrice, double targetPrice) {
+        return currentPrice > 0 && currentPrice <= targetPrice + 0.001;
     }
 
     public LiveData<List<HistoryEntity>> getAllHistory() {

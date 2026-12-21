@@ -110,4 +110,8 @@
     <string name="assistant_error_network">Could not reach EVREN. Please check your connection.</string>
     <string name="assistant_error_empty">EVREN returned an empty answer. Please try again.</string>
     <string name="assistant_error_generic">Something went wrong while talking to EVREN. Please try again.</string>
+
+    <!-- Akıllı arama -->
+    <string name="search_hint_alias">Also searched “%2$s” for “%1$s”</string>
+    <string name="search_hint_ai">Evren AI read “%1$s” as: %2$s</string>
 </resources>
