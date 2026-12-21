@@ -70,6 +70,11 @@ public class SearchViewModel extends AndroidViewModel {
             }
 
             @Override
+            public boolean isCancelled() {
+                return myGeneration != generation;
+            }
+
+            @Override
             public void onError(int messageResId) {
                 if (myGeneration != generation) {
                     return;

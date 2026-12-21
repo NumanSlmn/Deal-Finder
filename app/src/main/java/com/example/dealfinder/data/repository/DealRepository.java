@@ -24,6 +24,7 @@ import com.example.dealfinder.data.model.Store;
 import com.example.dealfinder.data.remote.ApiService;
 import com.example.dealfinder.data.remote.RetrofitClient;
 import com.example.dealfinder.util.Constants;
+import com.example.dealfinder.util.FreeGameMatcher;
 import com.example.dealfinder.util.NotificationHelper;
 import com.example.dealfinder.util.SearchQueryExpander;
 
@@ -69,7 +70,19 @@ public class DealRepository {
         void onResult(@NonNull SearchOutcome outcome);
 
         void onError(@StringRes int messageResId);
+
+        /** Kullanıcı yeni bir arama başlattıysa true; pahalı adımlar (EVREN) atlanır. */
+        default boolean isCancelled() {
+            return false;
+        }
     }
+
+    /** EVREN yedeğinin en fazla bekleneceği süre; aşılırsa "sonuç yok" gösterilir. */
+    private static final long AI_FALLBACK_TIMEOUT_SECONDS = 12;
+    /** Ücretsiz oyun listesi bellekte bu süre tutulur (liste nadiren değişir). */
+    private static final long FREE_GAMES_TTL_MS = 30L * 60 * 1000;
+    private volatile List<FreeGame> freeGamesCache;
+    private volatile long freeGamesCachedAt;
 
     private DealRepository(Context context) {
         this.appContext = context.getApplicationContext();
@@ -234,24 +247,105 @@ public class DealRepository {
                 callback.onResult(new SearchOutcome(Collections.emptyList(), null, false));
                 return;
             }
+            // Ücretsiz oyun listesi CheapShark aramasıyla aynı anda iner
+            Future<List<FreeGame>> freeGames = SEARCH_IO.submit(this::getFreeGamesSync);
             SearchBatch batch = runSearchQueries(queries);
-            if (batch.results.isEmpty() && batch.allFailed) {
+            List<GameSearchResult> freeMatches = matchFreeGames(freeGames, queries);
+
+            if (batch.results.isEmpty() && freeMatches.isEmpty() && batch.allFailed) {
                 callback.onError(resolveErrorResId(batch.lastError));
                 return;
             }
-            if (!batch.results.isEmpty()) {
-                callback.onResult(new SearchOutcome(batch.results, batch.interpretedAs(queries.get(0)), false));
+            if (!batch.results.isEmpty() || !freeMatches.isEmpty()) {
+                callback.onResult(new SearchOutcome(
+                        mergeFreeFirst(freeMatches, batch.results),
+                        batch.interpretedAs(queries.get(0)),
+                        false));
                 return;
             }
-            // Tablo da sonuç vermedi: EVREN'e kullanıcının ne kastettiğini sor
-            List<String> aiTitles = EvrenTitleSuggester.suggestTitles(query);
-            if (aiTitles.isEmpty()) {
+            if (callback.isCancelled()) {
+                return;
+            }
+            // Ne tablo ne ücretsiz liste sonuç verdi: EVREN'e kullanıcının ne kastettiğini sor
+            List<String> aiTitles = suggestTitlesWithTimeout(query);
+            if (aiTitles.isEmpty() || callback.isCancelled()) {
                 callback.onResult(new SearchOutcome(Collections.emptyList(), null, false));
                 return;
             }
             SearchBatch aiBatch = runSearchQueries(aiTitles);
-            callback.onResult(new SearchOutcome(aiBatch.results, TextUtils.join(", ", aiTitles), true));
+            List<GameSearchResult> aiFree = matchFreeGames(freeGames, aiTitles);
+            callback.onResult(new SearchOutcome(
+                    mergeFreeFirst(aiFree, aiBatch.results), TextUtils.join(", ", aiTitles), true));
         });
+    }
+
+    /** EVREN'i en fazla {@link #AI_FALLBACK_TIMEOUT_SECONDS} saniye bekler. */
+    private List<String> suggestTitlesWithTimeout(String query) {
+        Future<List<String>> future = SEARCH_IO.submit(() -> EvrenTitleSuggester.suggestTitles(query));
+        try {
+            return future.get(AI_FALLBACK_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        } catch (Exception e) {
+            future.cancel(true);
+            return Collections.emptyList();
+        }
+    }
+
+    /**
+     * FreeToGame listesini döndürür (30 dk bellek önbelleği). Ağ hatasında boş liste:
+     * ücretsiz oyunlar ek kaynak olduğu için arama yine de CheapShark ile çalışır.
+     */
+    private List<FreeGame> getFreeGamesSync() {
+        List<FreeGame> cached = freeGamesCache;
+        if (cached != null && System.currentTimeMillis() - freeGamesCachedAt < FREE_GAMES_TTL_MS) {
+            return cached;
+        }
+        try {
+            Response<List<FreeGame>> r = RetrofitClient.getFreeToGameService()
+                    .getGames(Constants.FREETOGAME_PLATFORM_PC, Constants.FREETOGAME_SORT_POPULARITY)
+                    .execute();
+            if (r.isSuccessful() && r.body() != null) {
+                freeGamesCache = r.body();
+                freeGamesCachedAt = System.currentTimeMillis();
+                return r.body();
+            }
+        } catch (IOException ignored) {
+            // aşağıda eski önbellek (varsa) kullanılır
+        }
+        return cached != null ? cached : Collections.<FreeGame>emptyList();
+    }
+
+    private static List<GameSearchResult> matchFreeGames(Future<List<FreeGame>> freeGames, List<String> queries) {
+        try {
+            List<FreeGame> games = freeGames.get(20, TimeUnit.SECONDS);
+            List<GameSearchResult> out = new ArrayList<>();
+            for (FreeGame g : FreeGameMatcher.match(games, queries)) {
+                out.add(GameSearchResult.fromFreeGame(g));
+            }
+            return out;
+        } catch (Exception e) {
+            return Collections.emptyList();
+        }
+    }
+
+    /** Ücretsiz eşleşmeler üstte; aynı adlı CheapShark sonucu tekrar gösterilmez. */
+    private static List<GameSearchResult> mergeFreeFirst(List<GameSearchResult> free, List<GameSearchResult> paid) {
+        if (free.isEmpty()) {
+            return paid;
+        }
+        List<GameSearchResult> merged = new ArrayList<>(free);
+        for (GameSearchResult p : paid) {
+            boolean duplicate = false;
+            for (GameSearchResult f : free) {
+                if (p.getTitle() != null && p.getTitle().equalsIgnoreCase(f.getTitle())) {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (!duplicate) {
+                merged.add(p);
+            }
+        }
+        return merged;
     }
 
     /** Sorguları paralel çalıştırır, sonuçları sırayı koruyarak ve tekrarsız birleştirir. */

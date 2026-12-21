@@ -1,11 +1,16 @@
 package com.example.dealfinder.ui.search;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -151,6 +156,10 @@ public class SearchFragment extends Fragment {
     }
 
     private void navigateToDetail(GameSearchResult game) {
+        if (game.isFreeToPlay()) {
+            openFreeGamePage(game);
+            return;
+        }
         Bundle args = new Bundle();
         args.putString(Constants.ARG_GAME_ID, game.getGameID());
         args.putString(Constants.ARG_GAME_TITLE, game.getTitle());
@@ -158,6 +167,18 @@ public class SearchFragment extends Fragment {
         args.putString(Constants.ARG_DEAL_ID, game.getCheapestDealID());
 
         Navigation.findNavController(requireView()).navigate(R.id.action_search_to_detail, args);
+    }
+
+    /** Ücretsiz oyunların fiyat/detay verisi yok; oyunun sayfası tarayıcıda açılır. */
+    private void openFreeGamePage(GameSearchResult game) {
+        if (TextUtils.isEmpty(game.getFreeGameUrl())) {
+            return;
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(game.getFreeGameUrl())));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(requireContext(), R.string.error_no_browser, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void cancelPendingSearch() {

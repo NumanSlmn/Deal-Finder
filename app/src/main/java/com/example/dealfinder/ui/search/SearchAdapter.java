@@ -71,8 +71,17 @@ public class SearchAdapter extends ListAdapter<GameSearchResult, SearchAdapter.S
 
             binding.tvGameTitle.setText(game.getTitle());
 
-            String cheapestText = PriceFormatter.formatPrice(context, game.getCheapestPriceValue());
-            binding.tvCheapestPrice.setText(context.getString(R.string.search_cheapest_label, cheapestText));
+            if (game.isFreeToPlay()) {
+                // Sürekli ücretsiz oyun: fiyat yerine "Ücretsiz · Tür"
+                String genre = game.getFreeGameGenre();
+                String label = context.getString(R.string.free_to_play_price);
+                binding.tvCheapestPrice.setText(genre != null && !genre.trim().isEmpty()
+                        ? label + " · " + genre.trim()
+                        : label);
+            } else {
+                String cheapestText = PriceFormatter.formatPrice(context, game.getCheapestPriceValue());
+                binding.tvCheapestPrice.setText(context.getString(R.string.search_cheapest_label, cheapestText));
+            }
 
             binding.getRoot().setOnClickListener(v -> {
                 if (listener != null) {
