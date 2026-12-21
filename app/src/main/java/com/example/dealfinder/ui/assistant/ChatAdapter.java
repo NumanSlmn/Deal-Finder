@@ -6,6 +6,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
@@ -54,7 +55,13 @@ public class ChatAdapter extends ListAdapter<ChatItem, ChatAdapter.ChatViewHolde
 
     @Override
     public void onBindViewHolder(@NonNull ChatViewHolder holder, int position) {
-        holder.text.setText(getItem(position).getText());
+        ChatItem item = getItem(position);
+        if (item.getType() == ChatItem.Type.ASSISTANT) {
+            int accent = ContextCompat.getColor(holder.itemView.getContext(), R.color.neon_cyan);
+            holder.text.setText(ChatMarkdown.render(item.getText(), accent));
+        } else {
+            holder.text.setText(item.getText());
+        }
     }
 
     static class ChatViewHolder extends RecyclerView.ViewHolder {

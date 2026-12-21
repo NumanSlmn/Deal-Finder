@@ -35,6 +35,29 @@ public class ImageUrlsTest {
     }
 
     @Test
+    public void steamCardImages_useHeaderWithoutHashOrQuery() {
+        String hashed = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553520/"
+                + "8be648aaa920edd53916df6d081bfda62dab125b/capsule_231x87.jpg?t=1723682065";
+        assertEquals("https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553520/header.jpg",
+                ImageUrls.forCard(hashed));
+        String sub = "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/76471/capsule_sm_120.jpg";
+        assertEquals("https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/76471/header.jpg",
+                ImageUrls.forCard(sub));
+    }
+
+    @Test
+    public void epicCardImages_areResizedForCards() {
+        assertEquals(EPIC + "?resize=1&w=720&quality=medium", ImageUrls.forCard(EPIC));
+    }
+
+    @Test
+    public void otherStoreCardImages_areUnchanged() {
+        String gog = "https://sttc.gamersgate.com/images/product/game/cover-180.jpg";
+        assertEquals(gog, ImageUrls.forCard(gog));
+        assertNull(ImageUrls.forCard(null));
+    }
+
+    @Test
     public void nullAndEmpty_areSafe() {
         assertNull(ImageUrls.forList(null));
         assertEquals("", ImageUrls.forList(""));

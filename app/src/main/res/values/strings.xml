@@ -93,7 +93,7 @@
 
     <!-- Evren Asistan (EVREN AI) -->
     <string name="nav_assistant">Assistant</string>
-    <string name="assistant_powered_by">Evren Assistant · powered by EVREN AI</string>
+    <string name="assistant_powered_by">Evren Assistant · EVREN AI</string>
     <string name="assistant_welcome">Hi! I\'m Evren Assistant. I can see today\'s best deals and your watchlist. Ask me for game recommendations, price comparisons or whether to buy now or wait.</string>
     <string name="assistant_suggestion_1">Recommend a great game under $10</string>
     <string name="assistant_suggestion_2">Should I buy anything on my watchlist now?</string>

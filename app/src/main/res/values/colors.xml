@@ -1,34 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Açık tema (Material Design 3) renk paleti -->
-    <color name="md_theme_primary">#5E35B1</color>
-    <color name="md_theme_onPrimary">#FFFFFF</color>
-    <color name="md_theme_primaryContainer">#EDE7F6</color>
-    <color name="md_theme_onPrimaryContainer">#311B92</color>
+    <!-- Neon / gamer koyu tema paleti (uygulama her zaman koyu temada çalışır) -->
+    <color name="md_theme_primary">#C77DFF</color>
+    <color name="md_theme_onPrimary">#1A0033</color>
+    <color name="md_theme_primaryContainer">#3A1466</color>
+    <color name="md_theme_onPrimaryContainer">#F0DBFF</color>
 
-    <color name="md_theme_secondary">#00897B</color>
-    <color name="md_theme_onSecondary">#FFFFFF</color>
-    <color name="md_theme_secondaryContainer">#E0F2F1</color>
-    <color name="md_theme_onSecondaryContainer">#004D40</color>
+    <color name="md_theme_secondary">#00F0FF</color>
+    <color name="md_theme_onSecondary">#002A2E</color>
+    <color name="md_theme_secondaryContainer">#05363E</color>
+    <color name="md_theme_onSecondaryContainer">#9AF6FF</color>
 
-    <color name="md_theme_background">#F7F6FA</color>
-    <color name="md_theme_onBackground">#1C1B1F</color>
-    <color name="md_theme_surface">#FFFFFF</color>
-    <color name="md_theme_onSurface">#1C1B1F</color>
-    <color name="md_theme_surfaceVariant">#ECE9F3</color>
-    <color name="md_theme_onSurfaceVariant">#49454F</color>
-    <color name="md_theme_outline">#CAC4D0</color>
+    <color name="md_theme_tertiary">#3CFF8F</color>
+    <color name="md_theme_onTertiary">#00321A</color>
+
+    <color name="md_theme_error">#FF4D6D</color>
+    <color name="md_theme_onError">#2A0010</color>
+    <color name="md_theme_errorContainer">#4A1022</color>
+    <color name="md_theme_onErrorContainer">#FFD9DF</color>
+
+    <color name="md_theme_background">#0A0A14</color>
+    <color name="md_theme_onBackground">#EDEBFF</color>
+    <color name="md_theme_surface">#12122A</color>
+    <color name="md_theme_onSurface">#EDEBFF</color>
+    <color name="md_theme_surfaceVariant">#1C1C3A</color>
+    <color name="md_theme_onSurfaceVariant">#A9A6D1</color>
+    <color name="md_theme_outline">#2C2C5A</color>
+
+    <!-- Neon vurgu renkleri -->
+    <color name="neon_magenta">#FF2E97</color>
+    <color name="neon_purple">#B026FF</color>
+    <color name="neon_cyan">#00F0FF</color>
+    <color name="scrim_dark">#E60A0A14</color>
 
     <!-- Uygulamaya özel durum ve rozet renkleri -->
-    <color name="discount_badge_bg">#1B873F</color>
+    <color name="discount_badge_bg">#FF2E97</color>
     <color name="discount_badge_text">#FFFFFF</color>
-    <color name="free_badge_bg">#00796B</color>
-    <color name="metacritic_high">#2E7D32</color>
-    <color name="metacritic_mid">#EF6C00</color>
-    <color name="metacritic_low">#C62828</color>
-    <color name="price_old_text">#757575</color>
-    <color name="price_new_text">#1B873F</color>
-    <color name="price_dropped_bg">#E8F5E9</color>
-    <color name="delete_swipe_bg">#D32F2F</color>
-    <color name="card_image_bg">#E8E6EE</color>
+    <color name="free_badge_bg">#00B8D4</color>
+    <color name="metacritic_high">#20C764</color>
+    <color name="metacritic_mid">#F59E0B</color>
+    <color name="metacritic_low">#FF4D6D</color>
+    <color name="price_old_text">#7A779E</color>
+    <color name="price_new_text">#3CFF8F</color>
+    <color name="price_dropped_bg">#0F2E22</color>
+    <color name="delete_swipe_bg">#C2185B</color>
+    <color name="card_image_bg">#1A1A33</color>
 </resources>

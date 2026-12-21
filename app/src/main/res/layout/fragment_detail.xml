@@ -12,14 +12,30 @@
         android:orientation="vertical"
         android:paddingBottom="24dp">
 
-        <!-- Büyük kapak görseli -->
-        <ImageView
-            android:id="@+id/ivGameBanner"
+        <!-- Büyük kapak görseli, alt kısmı koyulaşan geçiş ve neon çizgi -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="210dp"
-            android:background="@color/card_image_bg"
-            android:contentDescription="@string/cd_game_cover"
-            android:scaleType="centerCrop" />
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/ivGameBanner"
+                android:layout_width="match_parent"
+                android:layout_height="230dp"
+                android:background="@color/card_image_bg"
+                android:contentDescription="@string/cd_game_cover"
+                android:scaleType="centerCrop" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_image_scrim" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@drawable/bg_neon_line" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -44,7 +60,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="?attr/colorSecondary"
+                android:textColor="@color/neon_magenta"
                 android:textStyle="bold"
                 android:visibility="gone"
                 tools:text="Tarihi En Düşük: $3.99"
@@ -63,10 +79,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="?attr/colorOutline"
-                    app:strokeWidth="1dp">
+                    app:strokeColor="@color/md_theme_primaryContainer">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -78,6 +91,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/detail_metacritic"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1"
                             android:textAppearance="?attr/textAppearanceLabelMedium"
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -87,9 +102,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="@string/detail_not_available"
-                            android:textAppearance="?attr/textAppearanceTitleMedium"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textStyle="bold"
+                            android:textAppearance="?attr/textAppearanceTitleLarge"
+                            android:textColor="@color/neon_cyan"
                             tools:text="93 / 100" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -99,10 +113,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="?attr/colorOutline"
-                    app:strokeWidth="1dp">
+                    app:strokeColor="@color/md_theme_primaryContainer">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -114,6 +125,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/detail_steam_rating"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.1"
                             android:textAppearance="?attr/textAppearanceLabelMedium"
                             android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -126,8 +139,7 @@
                             android:maxLines="2"
                             android:text="@string/detail_not_available"
                             android:textAppearance="?attr/textAppearanceTitleSmall"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textStyle="bold"
+                            android:textColor="@color/price_new_text"
                             tools:text="96% · Overwhelmingly Positive" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -167,9 +179,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="8dp"
                 android:text="@string/detail_store_prices"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
-                android:textColor="?attr/colorOnBackground"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.DealFinder.Section" />
 
             <ProgressBar
                 android:id="@+id/progressBar"
