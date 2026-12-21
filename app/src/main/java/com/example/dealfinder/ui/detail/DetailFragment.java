@@ -21,6 +21,7 @@ import com.example.dealfinder.data.model.DealLookup;
 import com.example.dealfinder.data.model.GameInfo;
 import com.example.dealfinder.databinding.FragmentDetailBinding;
 import com.example.dealfinder.util.Constants;
+import com.example.dealfinder.util.ImageUrls;
 import com.example.dealfinder.util.PriceFormatter;
 
 import java.util.List;
@@ -257,7 +258,7 @@ public class DetailFragment extends Fragment {
 
     private void loadBannerImage(@Nullable String url) {
         Glide.with(binding.ivGameBanner)
-                .load(url)
+                .load(ImageUrls.forBanner(url))
                 .placeholder(R.drawable.ic_placeholder_game)
                 .error(R.drawable.ic_placeholder_game)
                 .centerCrop()
