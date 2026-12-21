@@ -60,6 +60,7 @@ public class GameSearchResult {
     /** Ücretsiz oyunsa oyunun sayfası; CheapShark sonuçlarında null. */
     private transient String freeGameUrl;
     private transient String freeGameGenre;
+    private transient FreeGame freeGame;
 
     /**
      * FreeToGame oyununu arama listesinde gösterilecek sonuca çevirir.
@@ -72,6 +73,7 @@ public class GameSearchResult {
         result.cheapest = "0";
         result.freeGameUrl = game.getGameUrl();
         result.freeGameGenre = game.getGenre();
+        result.freeGame = game;
         return result;
     }
 
@@ -86,5 +88,10 @@ public class GameSearchResult {
 
     public String getFreeGameGenre() {
         return freeGameGenre;
+    }
+
+    /** Ücretsiz sonucun kaynak FreeToGame kaydı; CheapShark sonuçlarında null. */
+    public FreeGame getFreeGame() {
+        return freeGame;
     }
 }

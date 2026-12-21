@@ -23,4 +23,8 @@ public interface FreeToGameService {
             @Query("platform") String platform,
             @Query("sort-by") String sortBy
     );
+
+    /** Tek oyunun ayrıntıları (uzun açıklama, sistem gereksinimleri). */
+    @GET("game")
+    Call<FreeGame> getGame(@Query("id") int id);
 }

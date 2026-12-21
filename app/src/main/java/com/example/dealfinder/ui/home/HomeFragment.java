@@ -1,14 +1,9 @@
 package com.example.dealfinder.ui.home;
 
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -23,6 +18,7 @@ import com.example.dealfinder.data.model.Deal;
 import com.example.dealfinder.data.model.FreeGame;
 import com.example.dealfinder.data.repository.Resource;
 import com.example.dealfinder.databinding.FragmentHomeBinding;
+import com.example.dealfinder.ui.freegame.FreeGameDetailFragment;
 import com.example.dealfinder.util.Constants;
 
 import java.util.List;
@@ -201,17 +197,11 @@ public class HomeFragment extends Fragment {
     }
 
     /**
-     * Ücretsiz oyunun sayfasını (FreeToGame üzerinden resmi site) tarayıcıda açar.
+     * Ücretsiz oyunun uygulama içi detay ekranını açar.
      */
     private void openFreeGame(FreeGame game) {
-        if (TextUtils.isEmpty(game.getGameUrl())) {
-            return;
-        }
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(game.getGameUrl())));
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(requireContext(), R.string.error_no_browser, Toast.LENGTH_SHORT).show();
-        }
+        Navigation.findNavController(requireView())
+                .navigate(R.id.freeGameDetailFragment, FreeGameDetailFragment.argsFor(game));
     }
 
     private void renderDeals(@Nullable Resource<List<Deal>> resource) {

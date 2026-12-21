@@ -121,4 +121,21 @@
     <string name="free_to_play_attribution">Free-to-play data: FreeToGame.com</string>
     <string name="free_to_play_section">Free-to-Play Games</string>
     <string name="error_no_browser">No app found to open this link.</string>
+
+    <!-- Ücretsiz oyun detay ekranı -->
+    <string name="free_detail_title">Free Game</string>
+    <string name="free_detail_play">Play for free</string>
+    <string name="free_detail_play_hint">Opens the official game page in your browser.</string>
+    <string name="free_detail_publisher">Publisher: %s</string>
+    <string name="free_detail_developer">Developer: %s</string>
+    <string name="free_detail_release">Released: %s</string>
+    <string name="free_detail_about">About</string>
+    <string name="free_detail_requirements">Minimum requirements</string>
+    <string name="req_os">OS</string>
+    <string name="req_cpu">Processor</string>
+    <string name="req_memory">Memory</string>
+    <string name="req_graphics">Graphics</string>
+    <string name="req_storage">Storage</string>
+    <string name="free_detail_desc_error">The full description could not be loaded.</string>
+    <string name="detail_free_no_tracking">Free right now — no need to track the price.</string>
 </resources>

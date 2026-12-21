@@ -87,7 +87,8 @@ public class MainActivity extends AppCompatActivity {
 
         // Detay ekranında alt gezinme çubuğunu gizle
         navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
-            if (destination.getId() == R.id.detailFragment) {
+            if (destination.getId() == R.id.detailFragment
+                    || destination.getId() == R.id.freeGameDetailFragment) {
                 binding.bottomNavigation.setVisibility(View.GONE);
             } else {
                 binding.bottomNavigation.setVisibility(View.VISIBLE);

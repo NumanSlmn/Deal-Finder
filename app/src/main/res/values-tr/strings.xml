@@ -121,4 +121,21 @@
     <string name="free_to_play_attribution">Ücretsiz oyun verileri: FreeToGame.com</string>
     <string name="free_to_play_section">Ücretsiz Oyunlar</string>
     <string name="error_no_browser">Bu bağlantıyı açacak uygulama bulunamadı.</string>
+
+    <!-- Ücretsiz oyun detay ekranı -->
+    <string name="free_detail_title">Ücretsiz Oyun</string>
+    <string name="free_detail_play">Ücretsiz oyna</string>
+    <string name="free_detail_play_hint">Oyunun resmi sayfası tarayıcıda açılır.</string>
+    <string name="free_detail_publisher">Yayıncı: %s</string>
+    <string name="free_detail_developer">Geliştirici: %s</string>
+    <string name="free_detail_release">Çıkış: %s</string>
+    <string name="free_detail_about">Hakkında</string>
+    <string name="free_detail_requirements">Minimum sistem gereksinimleri</string>
+    <string name="req_os">İşletim sistemi</string>
+    <string name="req_cpu">İşlemci</string>
+    <string name="req_memory">Bellek</string>
+    <string name="req_graphics">Ekran kartı</string>
+    <string name="req_storage">Depolama</string>
+    <string name="free_detail_desc_error">Ayrıntılı açıklama yüklenemedi.</string>
+    <string name="detail_free_no_tracking">Şu an bedava; fiyat takibine gerek yok.</string>
 </resources>

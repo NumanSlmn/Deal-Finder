@@ -237,6 +237,28 @@ public class DealRepository {
     }
 
     /**
+     * Tek ücretsiz oyunun ayrıntılarını (açıklama, sistem gereksinimleri) getirir.
+     */
+    public void loadFreeGameDetail(int id, MutableLiveData<Resource<FreeGame>> targetLiveData) {
+        targetLiveData.setValue(Resource.loading(null));
+        RetrofitClient.getFreeToGameService().getGame(id).enqueue(new Callback<FreeGame>() {
+            @Override
+            public void onResponse(@NonNull Call<FreeGame> call, @NonNull Response<FreeGame> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    targetLiveData.postValue(Resource.success(response.body()));
+                } else {
+                    targetLiveData.postValue(Resource.error(R.string.error_api_generic, null));
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<FreeGame> call, @NonNull Throwable t) {
+                targetLiveData.postValue(Resource.error(resolveErrorResId(t), null));
+            }
+        });
+    }
+
+    /**
      * Akıllı arama: kısaltma/eski ad tablosundan üretilen sorguları paralel gönderir,
      * sonuçları birleştirir; hiç sonuç yoksa EVREN yapay zekasından resmi başlıkları ister.
      */

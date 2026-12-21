@@ -57,4 +57,11 @@
         android:label="@string/title_game_detail"
         tools:layout="@layout/fragment_detail" />
 
+    <!-- Sürekli ücretsiz (free-to-play) oyun detayı; Ana Sayfa ve Arama'dan açılır -->
+    <fragment
+        android:id="@+id/freeGameDetailFragment"
+        android:name="com.example.dealfinder.ui.freegame.FreeGameDetailFragment"
+        android:label="@string/free_detail_title"
+        tools:layout="@layout/fragment_free_game_detail" />
+
 </navigation>

@@ -42,6 +42,8 @@ public class DetailFragment extends Fragment {
     private String bestDealId = "";
     private String bestStoreId = "";
     private double bestCurrentPrice = 0.0;
+    /** Mağaza fiyatları yüklenene kadar false; fiyatı bilinmeyen oyun takibe eklenmez. */
+    private boolean priceKnown = false;
 
     private String metacriticScore = "";
     private String steamRatingText = "";
@@ -111,7 +113,7 @@ public class DetailFragment extends Fragment {
             if (isInWatchlist) {
                 viewModel.removeFromWatchlist(gameId);
                 Toast.makeText(requireContext(), R.string.detail_removed_toast, Toast.LENGTH_SHORT).show();
-            } else {
+            } else if (DetailViewModel.canTrackPrice(priceKnown, bestCurrentPrice)) {
                 viewModel.addToWatchlist(
                         gameId,
                         gameTitle,
@@ -136,6 +138,7 @@ public class DetailFragment extends Fragment {
                 binding.btnWatchlistToggle.setText(
                         isInWatchlist ? R.string.detail_remove_watchlist : R.string.detail_add_watchlist
                 );
+                updateWatchlistButton();
             });
         }
 
@@ -226,6 +229,8 @@ public class DetailFragment extends Fragment {
             bestDealId = cheapest.getDealID();
             bestStoreId = cheapest.getStoreID();
             bestCurrentPrice = cheapest.getPriceValue();
+            priceKnown = true;
+            updateWatchlistButton();
             binding.btnBuyBest.setEnabled(!bestDealId.isEmpty());
 
             // Puanlar hâlâ eksikse en ucuz dealID üzerinden puanları çek
@@ -234,6 +239,21 @@ public class DetailFragment extends Fragment {
                 viewModel.loadRatingsByDealId(bestDealId);
             }
         }
+    }
+
+    /**
+     * Bedava oyunlar takip listesine eklenemez (fiyatı düşemez): buton gizlenir,
+     * yerine bilgi yazısı çıkar. Daha önce eklenmişse çıkarabilmek için buton kalır.
+     */
+    private void updateWatchlistButton() {
+        if (binding == null) {
+            return;
+        }
+        boolean free = priceKnown && !DetailViewModel.canTrackPrice(true, bestCurrentPrice);
+        boolean showButton = isInWatchlist || !free;
+        binding.btnWatchlistToggle.setVisibility(showButton ? View.VISIBLE : View.GONE);
+        binding.btnWatchlistToggle.setEnabled(isInWatchlist || priceKnown);
+        binding.tvFreeNoTracking.setVisibility(showButton ? View.GONE : View.VISIBLE);
     }
 
     private void renderRatings() {

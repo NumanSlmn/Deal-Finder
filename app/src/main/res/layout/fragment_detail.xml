@@ -172,6 +172,18 @@
                     app:icon="@drawable/ic_open_in_new" />
             </LinearLayout>
 
+            <!-- Oyun şu an bedavaysa takip butonu yerine gösterilir -->
+            <TextView
+                android:id="@+id/tvFreeNoTracking"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/detail_free_no_tracking"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/neon_cyan"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
             <!-- Mağaza fiyatları bölümü -->
             <TextView
                 android:layout_width="match_parent"
