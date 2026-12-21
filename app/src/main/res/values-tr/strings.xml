@@ -90,4 +90,24 @@
     <string name="cd_game_cover">Oyun kapak görseli</string>
     <string name="cd_store_icon">Mağaza simgesi</string>
     <string name="cd_target_price">Hedef fiyatı düzenle</string>
+
+    <!-- Evren Asistan (EVREN AI) -->
+    <string name="nav_assistant">Asistan</string>
+    <string name="assistant_powered_by">Evren Asistan · EVREN AI ile</string>
+    <string name="assistant_welcome">Merhaba! Ben Evren Asistan. Bugünün en iyi fırsatlarını ve takip listeni görebiliyorum. Oyun önerisi, fiyat karşılaştırması ya da şimdi mi almalı yoksa beklemeli mi, bana sorabilirsin.</string>
+    <string name="assistant_suggestion_1">10 doların altında iyi bir oyun öner</string>
+    <string name="assistant_suggestion_2">Takip listemden şimdi almam gereken var mı?</string>
+    <string name="assistant_suggestion_3">Şu an en iyi ücretsiz oyun hangisi?</string>
+    <string name="assistant_input_hint">Evren Asistan\'a sor…</string>
+    <string name="assistant_send">Gönder</string>
+    <string name="assistant_clear">Yeni sohbet</string>
+    <string name="assistant_typing">Evren Asistan yazıyor…</string>
+    <string name="assistant_not_configured">EVREN AI ayarlı değil. local.properties dosyasına evren.apiKey, evren.baseUrl ve evren.model ekleyip uygulamayı yeniden derleyin.</string>
+    <string name="assistant_error_not_configured">EVREN AI henüz ayarlanmadı (API anahtarı, adres veya model eksik).</string>
+    <string name="assistant_error_auth">EVREN API anahtarını reddetti. Lütfen evren.apiKey değerini kontrol edin.</string>
+    <string name="assistant_error_endpoint">EVREN adresi veya modeli bulunamadı. Lütfen evren.baseUrl ve evren.model değerlerini kontrol edin.</string>
+    <string name="assistant_error_quota">EVREN istek limiti veya kredisi doldu. Lütfen daha sonra tekrar deneyin.</string>
+    <string name="assistant_error_network">EVREN\'e ulaşılamadı. Lütfen bağlantınızı kontrol edin.</string>
+    <string name="assistant_error_empty">EVREN boş bir yanıt döndürdü. Lütfen tekrar deneyin.</string>
+    <string name="assistant_error_generic">EVREN ile konuşurken bir sorun oluştu. Lütfen tekrar deneyin.</string>
 </resources>

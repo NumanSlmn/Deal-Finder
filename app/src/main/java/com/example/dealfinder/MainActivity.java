@@ -72,12 +72,13 @@ public class MainActivity extends AppCompatActivity {
         }
         navController = navHostFragment.getNavController();
 
-        // Alt gezinme çubuğundaki 4 üst seviye ekranı tanımla
+        // Alt gezinme çubuğundaki 5 üst seviye ekranı tanımla
         Set<Integer> topLevelDestinations = new HashSet<>();
         topLevelDestinations.add(R.id.homeFragment);
         topLevelDestinations.add(R.id.searchFragment);
         topLevelDestinations.add(R.id.watchlistFragment);
         topLevelDestinations.add(R.id.historyFragment);
+        topLevelDestinations.add(R.id.assistantFragment);
 
         appBarConfiguration = new AppBarConfiguration.Builder(topLevelDestinations).build();
 
