@@ -86,8 +86,34 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/filter_gog" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFreeToPlay"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_free_to_play"
+                app:chipIcon="@drawable/ic_deals"
+                app:chipIconTint="@color/free_badge_bg"
+                app:chipIconVisible="true" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
+
+    <!-- Ücretsiz oyunlar seçiliyken veri kaynağı (FreeToGame kaynak gösterilmesini ister) -->
+    <TextView
+        android:id="@+id/tvAttribution"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="6dp"
+        android:text="@string/free_to_play_attribution"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/chipScroll"
+        tools:visibility="visible" />
 
     <!-- Pull-to-refresh ve Fırsat Listesi -->
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -97,7 +123,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/chipScroll">
+        app:layout_constraintTop_toBottomOf="@id/tvAttribution">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvDeals"
@@ -118,7 +144,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/chipScroll" />
+        app:layout_constraintTop_toBottomOf="@id/tvAttribution" />
 
     <!-- Hata durumu ve Tekrar Dene butonu -->
     <LinearLayout
@@ -132,7 +158,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/chipScroll">
+        app:layout_constraintTop_toBottomOf="@id/tvAttribution">
 
         <TextView
             android:id="@+id/tvErrorMessage"
@@ -165,6 +191,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/chipScroll" />
+        app:layout_constraintTop_toBottomOf="@id/tvAttribution" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

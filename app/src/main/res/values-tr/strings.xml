@@ -15,7 +15,7 @@
     <string name="filter_steam">Steam</string>
     <string name="filter_epic">Epic Games</string>
     <string name="filter_gog">GOG</string>
-    <string name="filter_free_only">Sadece Ücretsiz</string>
+    <string name="filter_free_only">Şimdi Bedava</string>
     <string name="label_free">ÜCRETSİZ</string>
     <string name="label_metacritic_format">MC %s</string>
     <string name="label_discount_format">-%%%d</string>
@@ -114,4 +114,11 @@
     <!-- Akıllı arama -->
     <string name="search_hint_alias">“%1$s” için “%2$s” de arandı</string>
     <string name="search_hint_ai">Evren AI “%1$s” aramasını şöyle yorumladı: %2$s</string>
+
+    <!-- Ücretsiz (free-to-play) oyunlar - FreeToGame -->
+    <string name="filter_free_to_play">Ücretsiz Oyunlar</string>
+    <string name="free_to_play_price">Ücretsiz</string>
+    <string name="free_to_play_attribution">Ücretsiz oyun verileri: FreeToGame.com</string>
+    <string name="free_to_play_section">Ücretsiz Oyunlar</string>
+    <string name="error_no_browser">Bu bağlantıyı açacak uygulama bulunamadı.</string>
 </resources>

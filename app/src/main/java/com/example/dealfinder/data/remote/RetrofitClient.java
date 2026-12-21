@@ -19,6 +19,8 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public final class RetrofitClient {
 
     private static volatile ApiService apiServiceInstance;
+    private static volatile FreeToGameService freeToGameInstance;
+    private static volatile OkHttpClient httpClient;
 
     /** API cevaplarının önbellekte geçerli kalacağı süre (saniye). */
     static final int CACHE_MAX_AGE_SECONDS = 120;
@@ -36,13 +38,13 @@ public final class RetrofitClient {
     }
 
     /**
-     * Uygulama boyunca tek bir ApiService örneği döndürür.
+     * CheapShark ve FreeToGame servislerinin paylaştığı HTTP istemcisi
+     * (ortak önbellek, zaman aşımı ve User-Agent ayarları).
      */
-    public static ApiService getApiService() {
-        if (apiServiceInstance == null) {
+    private static OkHttpClient getHttpClient() {
+        if (httpClient == null) {
             synchronized (RetrofitClient.class) {
-                if (apiServiceInstance == null) {
-                    // CheapShark API için tanımlayıcı User-Agent başlığı ve zaman aşımı ayarları
+                if (httpClient == null) {
                     OkHttpClient.Builder builder = new OkHttpClient.Builder();
                     if (cacheDir != null) {
                         // Aynı veri kısa süre içinde tekrar istenirse ağa gitmeden önbellekten gelir
@@ -58,7 +60,7 @@ public final class RetrofitClient {
                                             .build();
                                 });
                     }
-                    OkHttpClient okHttpClient = builder
+                    httpClient = builder
                             .connectTimeout(20, TimeUnit.SECONDS)
                             .readTimeout(20, TimeUnit.SECONDS)
                             .writeTimeout(20, TimeUnit.SECONDS)
@@ -71,17 +73,47 @@ public final class RetrofitClient {
                                 return chain.proceed(requestWithHeader);
                             })
                             .build();
+                }
+            }
+        }
+        return httpClient;
+    }
 
-                    Retrofit retrofit = new Retrofit.Builder()
+    /**
+     * Uygulama boyunca tek bir ApiService (CheapShark) örneği döndürür.
+     */
+    public static ApiService getApiService() {
+        if (apiServiceInstance == null) {
+            synchronized (RetrofitClient.class) {
+                if (apiServiceInstance == null) {
+                    apiServiceInstance = new Retrofit.Builder()
                             .baseUrl(Constants.BASE_URL)
-                            .client(okHttpClient)
+                            .client(getHttpClient())
                             .addConverterFactory(GsonConverterFactory.create())
-                            .build();
-
-                    apiServiceInstance = retrofit.create(ApiService.class);
+                            .build()
+                            .create(ApiService.class);
                 }
             }
         }
         return apiServiceInstance;
+    }
+
+    /**
+     * Ücretsiz (free-to-play) oyunlar için FreeToGame servisini döndürür.
+     */
+    public static FreeToGameService getFreeToGameService() {
+        if (freeToGameInstance == null) {
+            synchronized (RetrofitClient.class) {
+                if (freeToGameInstance == null) {
+                    freeToGameInstance = new Retrofit.Builder()
+                            .baseUrl(Constants.FREETOGAME_BASE_URL)
+                            .client(getHttpClient())
+                            .addConverterFactory(GsonConverterFactory.create())
+                            .build()
+                            .create(FreeToGameService.class);
+                }
+            }
+        }
+        return freeToGameInstance;
     }
 }

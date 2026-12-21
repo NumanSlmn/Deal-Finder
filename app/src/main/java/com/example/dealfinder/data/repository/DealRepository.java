@@ -17,6 +17,7 @@ import com.example.dealfinder.data.local.WatchlistDao;
 import com.example.dealfinder.data.local.WatchlistEntity;
 import com.example.dealfinder.data.model.Deal;
 import com.example.dealfinder.data.model.DealLookup;
+import com.example.dealfinder.data.model.FreeGame;
 import com.example.dealfinder.data.model.GameInfo;
 import com.example.dealfinder.data.model.GameSearchResult;
 import com.example.dealfinder.data.model.Store;
@@ -195,6 +196,31 @@ public class DealRepository {
                 targetLiveData.postValue(Resource.error(resolveErrorResId(t), null));
             }
         });
+    }
+
+    /**
+     * FreeToGame'den popülerliğe göre sıralı ücretsiz (free-to-play) PC oyunlarını getirir.
+     */
+    public void loadFreeGames(MutableLiveData<Resource<List<FreeGame>>> targetLiveData) {
+        targetLiveData.setValue(Resource.loading(null));
+        RetrofitClient.getFreeToGameService()
+                .getGames(Constants.FREETOGAME_PLATFORM_PC, Constants.FREETOGAME_SORT_POPULARITY)
+                .enqueue(new Callback<List<FreeGame>>() {
+                    @Override
+                    public void onResponse(@NonNull Call<List<FreeGame>> call,
+                                           @NonNull Response<List<FreeGame>> response) {
+                        if (response.isSuccessful() && response.body() != null) {
+                            targetLiveData.postValue(Resource.success(response.body()));
+                        } else {
+                            targetLiveData.postValue(Resource.error(R.string.error_api_generic, null));
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull Call<List<FreeGame>> call, @NonNull Throwable t) {
+                        targetLiveData.postValue(Resource.error(resolveErrorResId(t), null));
+                    }
+                });
     }
 
     /**

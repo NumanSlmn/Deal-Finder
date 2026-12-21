@@ -15,7 +15,7 @@
     <string name="filter_steam">Steam</string>
     <string name="filter_epic">Epic Games</string>
     <string name="filter_gog">GOG</string>
-    <string name="filter_free_only">Free Only</string>
+    <string name="filter_free_only">Free Now</string>
     <string name="label_free">FREE</string>
     <string name="label_metacritic_format">MC %s</string>
     <string name="label_discount_format">-%d%%</string>
@@ -114,4 +114,11 @@
     <!-- Akıllı arama -->
     <string name="search_hint_alias">Also searched “%2$s” for “%1$s”</string>
     <string name="search_hint_ai">Evren AI read “%1$s” as: %2$s</string>
+
+    <!-- Ücretsiz (free-to-play) oyunlar - FreeToGame -->
+    <string name="filter_free_to_play">Free Games</string>
+    <string name="free_to_play_price">Free</string>
+    <string name="free_to_play_attribution">Free-to-play data: FreeToGame.com</string>
+    <string name="free_to_play_section">Free-to-Play Games</string>
+    <string name="error_no_browser">No app found to open this link.</string>
 </resources>
