@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.example.dealfinder.util.ImageUrls;
 import com.example.dealfinder.R;
 import com.example.dealfinder.data.model.Deal;
 import com.example.dealfinder.data.model.Store;
@@ -79,7 +80,7 @@ public class DealAdapter extends ListAdapter<Deal, DealAdapter.DealViewHolder> {
 
             // Kapak görseli
             Glide.with(binding.ivGameThumb)
-                    .load(deal.getThumb())
+                    .load(ImageUrls.forList(deal.getThumb()))
                     .placeholder(R.drawable.ic_placeholder_game)
                     .error(R.drawable.ic_placeholder_game)
                     .centerCrop()
